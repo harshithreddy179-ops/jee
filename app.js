@@ -34,7 +34,7 @@ function start(i){
  title=chapters[i][0];queue=chapters[i][1].filter(match)
  show(tab?0:Math.max(0,queue.findIndex(q=>!attempted(q))))
 }
-function mark(){
+function toggleSaved(){
  let id=queue[pos][0];saved[id]=!saved[id];save();$('#mark').classList.toggle('marked',saved[id]);$('#mark').ariaPressed=String(saved[id])
 }
 function choose(v){
@@ -47,7 +47,7 @@ function show(i,retry=false){
  pos=i
  const q=queue[i],[id,mc,key]=q,done=attempted(q)&&!retry,v=answers[id],ok=v===key,last=i===queue.length-1
  $('main').innerHTML=`<section class="quiz"><button class="plain" onclick="home()">${icon('arrow-left')} ${subjects[subject]} chapters</button><h2>${title}</h2>
- <form class="box panel" onsubmit="submitAnswer(event)"><div class="flex between"><select aria-label="Question" onchange="show(this.selectedIndex)">${queue.map((x,j)=>`<option ${j===i?'selected':''}>Question ${j+1} of ${queue.length} ${attempted(x)?answers[x[0]]===x[2]?'✓':'✗':''}</option>`).join('')}</select><button type=button aria-label="Bookmark" aria-pressed="${!!saved[id]}" id=mark class="${saved[id]?'marked':''}" onclick="mark()">${icon('bookmark')}</button></div>
+ <form class="box panel" onsubmit="submitAnswer(event)"><div class="flex between"><select aria-label="Question" onchange="show(this.selectedIndex)">${queue.map((x,j)=>`<option ${j===i?'selected':''}>Question ${j+1} of ${queue.length} ${attempted(x)?answers[x[0]]===x[2]?'✓':'✗':''}</option>`).join('')}</select><button type=button aria-label="Bookmark" aria-pressed="${!!saved[id]}" id=mark class="${saved[id]?'marked':''}" onclick="toggleSaved()">${icon('bookmark')}</button></div>
  <img src="q/${id}.webp" alt="JEE Main question ${id}"><hr><p>${mc?'Select one option':'Enter your numerical answer'}</p><br>
  <input id=val aria-label="Answer" type="${mc?'hidden':'number'}" required step=any placeholder="Your answer" ${done?'readonly value="'+v+'"':''}>
  ${mc?'<div class="choices">'+[1,2,3,4].map(x=>`<button type=button ${done?'disabled style="opacity:1"':''} class="${done?x===key?'good':x===v?'bad':'':''}" onclick="choose(${x})">(${x})</button>`).join('')+'</div>':''}
